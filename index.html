@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Studies Teacher Appreciation Card - Nexus Tribute 2099</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Orbitron', monospace;
+            background: radial-gradient(ellipse at center, #0a2a1a 0%, #1d4d2d 50%, #0f1f15 100%);
+            overflow: hidden;
+            cursor: none;
+            user-select: none;
+            height: 100vh;
+        }
+        
+        .custom-cursor {
+            position: fixed; width: 20px; height: 20px;
+            background: radial-gradient(circle, #00ff88, #008844);
+            border-radius: 50%; pointer-events: none; z-index: 10000;
+            mix-blend-mode: difference; transition: all 0.1s ease;
+            box-shadow: 0 0 20px #00ff88;
+            animation: cursor-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes cursor-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.5); opacity: 1; }
+        }
+        
+        .main-container {
+            position: relative; width: 100vw; height: 100vh;
+            background: radial-gradient(ellipse at center, #0a2a1a 0%, #1d4d2d 50%, #0f1f15 100%);
+        }
+        
+        #three-canvas { position: absolute; top: 0; left: 0; z-index: 1; }
+        
+        .teacher-avatar {
+            position: absolute; top: 10%; left: 10%; width: 200px; height: 200px;
+            border-radius: 50%; border: 3px solid #00ff88; overflow: hidden;
+            box-shadow: 0 0 30px #00ff88; animation: avatar-glow 3s ease-in-out infinite alternate;
+            z-index: 10;
+        }
+        
+        .teacher-avatar img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        
+        @keyframes avatar-glow {
+            0% { box-shadow: 0 0 30px #00ff88; transform: scale(1); }
+            100% { box-shadow: 0 0 50px #00ff88; transform: scale(1.05); }
+        }
+        
+        .special-message {
+            position: absolute; bottom: 15%; right: 5%; width: 350px;
+            background: rgba(0, 0, 0, 0.9); border: 3px solid #00ff88; border-radius: 20px;
+            padding: 25px; color: white; font-family: 'Exo 2', sans-serif;
+            box-shadow: 0 0 40px #00ff88, inset 0 0 20px rgba(255,255,255,0.1);
+            animation: message-pulse 4s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+            z-index: 15;
+        }
+        
+        .message-title {
+            font-size: 1.4rem; font-weight: bold; margin-bottom: 15px;
+            text-align: center; color: #00ff88;
+            text-shadow: 0 0 10px #00ff88;
+        }
+        
+        .message-content {
+            font-size: 1rem; line-height: 1.6; text-align: justify;
+            text-shadow: 0 0 5px rgba(255,255,255,0.3);
+        }
+        
+        @keyframes message-pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+        
+        .pakistan-flag {
+            position: absolute; top: 20%; right: 15%; width: 200px; height: 120px;
+            background: linear-gradient(90deg, #01411C 75%, white 75%);
+            border: 2px solid #00ff88; position: relative; overflow: hidden;
+            animation: flag-wave 3s ease-in-out infinite;
+        }
+        
+        .crescent-star {
+            position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+            color: white; font-size: 2rem; text-shadow: 0 0 10px white;
+        }
+        
+        @keyframes flag-wave {
+            0%, 100% { transform: perspective(400px) rotateY(0deg); }
+            50% { transform: perspective(400px) rotateY(15deg); }
+        }
+        
+        .landmark-showcase {
+            position: absolute; bottom: 20%; left: 10%; display: flex; gap: 15px;
+        }
+        
+        .landmark {
+            width: 60px; height: 80px; background: linear-gradient(45deg, #00ff88, #008844);
+            border-radius: 10px 10px 0 0; position: relative;
+            animation: landmark-glow 5s ease-in-out infinite;
+        }
+        
+        @keyframes landmark-glow {
+            0%, 100% { box-shadow: 0 0 15px #00ff88; }
+            50% { box-shadow: 0 0 30px #00ff88; }
+        }
+        
+        .thank-you-hologram {
+            position: absolute; top: 30%; left: 60%; transform: translate(-50%, -50%);
+            font-size: 3rem; font-weight: 900; background: linear-gradient(45deg, #00ff88, #44ff88, #00ff88);
+            background-size: 300% 300%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-align: center; animation: rainbow-shift 3s ease-in-out infinite;
+        }
+        
+        @keyframes rainbow-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        .pakistan-title {
+            position: absolute; top: 5%; left: 50%; transform: translateX(-50%);
+            font-size: 2.5rem; font-weight: 900; color: #00ff88;
+            text-shadow: 0 0 30px #00ff88; text-align: center;
+            animation: title-glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes title-glow {
+            0% { text-shadow: 0 0 30px #00ff88; }
+            100% { text-shadow: 0 0 50px #00ff88, 0 0 80px #44ff88; }
+        }
+        
+        .quantum-grid {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-pulse 4s ease-in-out infinite;
+            z-index: 2;
+        }
+        
+        @keyframes grid-pulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.5; }
+        }
+        
+        .historical-timeline {
+            position: absolute; top: 50%; left: 50%; transform: translateX(-50%);
+            width: 400px; height: 100px;
+        }
+        
+        .timeline-event {
+            position: absolute; width: 60px; height: 60px; border-radius: 50%;
+            background: rgba(0, 255, 136, 0.3); border: 2px solid #00ff88;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; color: #00ff88; animation: timeline-pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes timeline-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .particle {
+            position: absolute; background: radial-gradient(circle, #00ff88, transparent);
+            border-radius: 50%; animation: particle-float 6s ease-in-out infinite;
+        }
+        
+        @keyframes particle-float {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
+            25% { transform: translateY(-20px) translateX(10px); opacity: 1; }
+            50% { transform: translateY(-10px) translateX(-15px); opacity: 0.7; }
+            75% { transform: translateY(-30px) translateX(5px); opacity: 0.9; }
+        }
+        
+        .home-button {
+            position: absolute; bottom: 20px; right: 20px; padding: 15px 30px;
+            background: linear-gradient(45deg, #00ff88, #44ff88); color: black; border: none;
+            border-radius: 25px; font-family: 'Orbitron', monospace; font-size: 1rem; font-weight: bold;
+            cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            z-index: 20;
+        }
+        
+        .home-button:hover { 
+            transform: scale(1.1); 
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.8); 
+        }
+        
+        /* Touch Device Interaction Optimization */
+        @media (hover: none) and (pointer: coarse) {
+            .custom-cursor {
+                display: none;
+            }
+            
+            /* Ensure all interactive elements have appropriate touch targets */
+            .home-button {
+                min-width: 44px;
+                min-height: 44px;
+                padding: 12px 18px;
+                -webkit-tap-highlight-color: transparent;
+                touch-action: manipulation;
+            }
+            
+            /* Hide complex animations on touch devices for better performance */
+            .particle,
+            .quantum-grid {
+                display: none !important;
+            }
+            
+            /* Simplify animations on touch devices */
+            .avatar-glow,
+            .message-pulse,
+            .cursor-pulse,
+            .title-glow,
+            .rainbow-shift,
+            .grid-pulse,
+            .particle-float,
+            .flag-wave,
+            .landmark-glow,
+            .timeline-pulse {
+                animation: none !important;
+            }
+            
+            /* Ensure proper scrolling on touch devices */
+            body,
+            .main-container {
+                -webkit-overflow-scrolling: touch;
+                touch-action: manipulation;
+                -webkit-text-size-adjust: 100%;
+            }
+            
+            /* Adjust positioning for touch devices */
+            .special-message {
+                max-height: 40%;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+        
+        /* Ensure minimum touch target sizes */
+        .home-button {
+            min-width: 44px;
+            min-height: 44px;
+            /* Add visual feedback for touch interactions */
+            transition: all 0.2s ease;
+        }
+        
+        .home-button:active {
+            transform: scale(0.95);
+            opacity: 0.8;
+        }
+        
+        /* Mobile (≤599px) */
+        @media (max-width: 599px) {
+            .pakistan-title { font-size: 1.8rem; top: 3%; }
+            .thank-you-hologram { font-size: 1.5rem; top: 25%; left: 50%; transform: translateX(-50%); }
+            .teacher-avatar { width: 120px; height: 120px; top: 12%; left: 5%; }
+            .special-message { width: 90%; max-width: 280px; bottom: 15%; right: 5%; padding: 15px; left: 50%; transform: translateX(-50%); }
+            .message-title { font-size: 1.1rem; }
+            .message-content { font-size: 0.9rem; }
+            .pakistan-flag { width: 120px; height: 70px; top: 15%; right: 5%; }
+            .crescent-star { font-size: 1.2rem; }
+            .landmark-showcase { bottom: 15%; left: 5%; gap: 10px; }
+            .landmark { width: 40px; height: 60px; }
+            .historical-timeline { width: 250px; height: 80px; top: 45%; left: 50%; transform: translateX(-50%); }
+            .timeline-event { width: 40px; height: 40px; font-size: 0.6rem; }
+            .quantum-grid { background-size: 30px 30px; }
+            /* Ensure no overlapping on mobile */
+            .special-message { z-index: 100; }
+            .home-button { z-index: 101; bottom: 10px; right: 10px; padding: 10px 15px; font-size: 0.8rem; }
+        }
+        
+        /* Tablet (600px–1023px) */
+        @media (min-width: 600px) and (max-width: 1023px) {
+            .pakistan-title { font-size: 2.2rem; top: 4%; }
+            .thank-you-hologram { font-size: 2.5rem; top: 30%; left: 60%; }
+            .teacher-avatar { width: 160px; height: 160px; top: 12%; left: 8%; }
+            .special-message { width: 320px; bottom: 18%; right: 5%; padding: 20px; }
+            .message-title { font-size: 1.2rem; }
+            .message-content { font-size: 0.95rem; }
+            .pakistan-flag { width: 160px; height: 100px; top: 18%; right: 8%; }
+            .landmark-showcase { bottom: 18%; left: 8%; }
+            .historical-timeline { width: 350px; top: 48%; left: 50%; }
+            .home-button { bottom: 15px; right: 15px; padding: 12px 20px; font-size: 0.9rem; }
+            /* Ensure proper spacing on tablets */
+            .special-message { z-index: 100; }
+        }
+        
+        /* Desktop (≥1024px) - Original design */
+        @media (min-width: 1024px) {
+            .pakistan-title { font-size: 2.5rem; top: 5%; }
+            .thank-you-hologram { font-size: 3rem; top: 30%; left: 60%; }
+            .teacher-avatar { width: 200px; height: 200px; top: 10%; left: 10%; }
+            .special-message { width: 350px; bottom: 15%; right: 5%; padding: 25px; }
+            .pakistan-flag { width: 200px; height: 120px; top: 20%; right: 15%; }
+            .landmark-showcase { bottom: 20%; left: 10%; }
+            .historical-timeline { width: 400px; height: 100px; top: 50%; left: 50%; }
+            .home-button { bottom: 20px; right: 20px; padding: 15px 30px; font-size: 1rem; }
+        }
+        
+        /* Very small screens (≤350px) */
+        @media (max-width: 350px) {
+            .pakistan-title { font-size: 1.5rem; top: 2%; }
+            .thank-you-hologram { font-size: 1.2rem; top: 22%; }
+            .teacher-avatar { width: 100px; height: 100px; top: 10%; left: 3%; }
+            .special-message { width: 95%; max-width: 250px; bottom: 10%; padding: 12px; }
+            .message-title { font-size: 1rem; }
+            .message-content { font-size: 0.8rem; }
+            .pakistan-flag { width: 100px; height: 60px; top: 12%; right: 3%; }
+            .crescent-star { font-size: 1rem; }
+            .landmark-showcase { bottom: 12%; left: 3%; gap: 8px; }
+            .landmark { width: 30px; height: 50px; }
+            .historical-timeline { width: 200px; height: 70px; top: 42%; }
+            .timeline-event { width: 30px; height: 30px; font-size: 0.5rem; }
+            .home-button { bottom: 5px; right: 5px; padding: 8px 12px; font-size: 0.75rem; min-width: 80px; }
+            /* Ensure visibility on very small screens */
+            .special-message { z-index: 100; }
+        }
+    </style>
+    <script>
+        /**
+         * Responsive Auto-Adjustment System for Teacher Cards
+         * Automatically adjusts all element sizes based on page dimensions
+         */
+        (function() {
+            'use strict';
+            
+            // Configuration for different screen sizes
+            const breakpoints = {
+                mobile: 599,
+                tablet: 1023,
+                desktop: 1024
+            };
+            
+            // Elements that need adjustment
+            const adjustableElements = {
+                message: '.special-message',
+                title: '.cyber-title, .math-title, .chemistry-title, .physics-title, .english-title, .urdu-title, .pakistan-studies-title',
+                avatar: '.hologram-avatar, .teacher-avatar',
+                button: '.view-card-btn',
+                console: '.cyber-console',
+                orbit: '.orbiting-name-container'
+            };
+            
+            // Initialize responsive adjustments
+            function initResponsiveAdjustments() {
+                console.log('Responsive system: initResponsiveAdjustments called');
+                adjustForScreenSize();
+                window.addEventListener('resize', debounce(adjustForScreenSize, 100));
+                console.log('Responsive system: Event listener added for resize');
+            }
+            
+            // Adjust elements based on current screen size
+            function adjustForScreenSize() {
+                console.log('Responsive system: adjustForScreenSize called with dimensions', window.innerWidth, 'x', window.innerHeight);
+                const width = window.innerWidth;
+                const height = window.innerHeight;
+                
+                // Calculate proportional sizes based on viewport
+                const widthPercent = width / 100;
+                const heightPercent = height / 100;
+                
+                // Apply adjustments to all elements
+                adjustAllElements(width, height, widthPercent, heightPercent);
+                
+                // Apply universal adjustments
+                adjustUniversalElements(width, height);
+                
+                // Adjust element positioning to prevent overlap
+                adjustElementPositioning(width, height);
+            }
+            
+            // Adjust all elements based on page dimensions
+            function adjustAllElements(width, height, widthPercent, heightPercent) {
+                console.log('Responsive system: adjustAllElements called');
+                // Adjust message box
+                const message = document.querySelector(adjustableElements.message);
+                console.log('Responsive system: Message element found:', message);
+                if (message) {
+                    message.style.width = Math.min(width * 0.3, 350) + 'px';
+                    message.style.maxWidth = '90%';
+                    message.style.left = width > 768 ? 'auto' : '50%';
+                    message.style.right = width > 768 ? '5%' : 'auto';
+                    message.style.transform = width > 768 ? 'none' : 'translateX(-50%)';
+                    message.style.padding = Math.max(15, height * 0.02) + 'px';
+                }
+                
+                // Adjust titles
+                const titles = document.querySelectorAll(adjustableElements.title);
+                titles.forEach(title => {
+                    title.style.fontSize = Math.max(20, Math.min(width * 0.03, height * 0.05)) + 'px';
+                });
+                
+                // Adjust avatars
+                const avatars = document.querySelectorAll(adjustableElements.avatar);
+                avatars.forEach(avatar => {
+                    const size = Math.max(80, Math.min(width * 0.15, height * 0.2, 200));
+                    avatar.style.width = size + 'px';
+                    avatar.style.height = size + 'px';
+                });
+                
+                // Adjust buttons
+                const buttons = document.querySelectorAll(adjustableElements.button);
+                console.log('Responsive system: Buttons found:', buttons.length);
+                buttons.forEach(button => {
+                    button.style.padding = (Math.max(8, height * 0.015)) + 'px ' + (Math.max(15, width * 0.02)) + 'px';
+                    button.style.fontSize = Math.max(12, Math.min(width * 0.012, height * 0.025)) + 'px';
+                });
+                
+                // Adjust orbiting name container
+                const orbitContainers = document.querySelectorAll(adjustableElements.orbit);
+                orbitContainers.forEach(container => {
+                    const size = Math.max(150, Math.min(width * 0.3, height * 0.4, 350));
+                    container.style.width = size + 'px';
+                    container.style.height = size + 'px';
+                });
+                
+                // Adjust console if exists
+                const consoles = document.querySelectorAll(adjustableElements.console);
+                consoles.forEach(console => {
+                    console.style.width = Math.min(width * 0.4, 450) + 'px';
+                    console.style.height = Math.min(height * 0.4, 300) + 'px';
+                    console.style.padding = Math.max(10, width * 0.01) + 'px';
+                });
+                
+                // Adjust element positioning to prevent overlap
+                adjustElementPositioning(width, height);
+                
+                // Adjust all other elements with proportional sizing
+                adjustProportionalElements(width, height, widthPercent, heightPercent);
+            }
+            
+            // Adjust elements with proportional sizing
+            function adjustProportionalElements(width, height, widthPercent, heightPercent) {
+                // Adjust all elements with class names containing 'element', 'item', 'box', 'card'
+                const proportionalElements = document.querySelectorAll('[class*="element"], [class*="item"], [class*="box"], [class*="card"], .floating-equation, .poetry-line, .formula, .particle');
+                
+                proportionalElements.forEach(element => {
+                    // Skip if element has fixed sizing
+                    if (element.style.position === 'fixed' || element.style.position === 'absolute') {
+                        return;
+                    }
+                    
+                    // Adjust font sizes
+                    const currentFontSize = window.getComputedStyle(element).fontSize;
+                    if (currentFontSize) {
+                        const fontSizeNum = parseFloat(currentFontSize);
+                        if (!isNaN(fontSizeNum) && fontSizeNum > 0) {
+                            element.style.fontSize = Math.max(10, fontSizeNum * (width / 1200)) + 'px';
+                        }
+                    }
+                    
+                    // Adjust padding
+                    const currentPadding = window.getComputedStyle(element).padding;
+                    if (currentPadding && currentPadding !== '0px') {
+                        element.style.padding = Math.max(5, width * 0.01) + 'px';
+                    }
+                });
+                
+                // Adjust all floating elements
+                const floatingElements = document.querySelectorAll('.particle, .floating-script, .formula, .floating-equation');
+                floatingElements.forEach(element => {
+                    // Adjust size based on viewport
+                    const size = Math.max(5, Math.min(width * 0.02, 20));
+                    element.style.width = size + 'px';
+                    element.style.height = size + 'px';
+                });
+            }
+            
+            // Universal adjustments for all screen sizes
+            function adjustUniversalElements(width, height) {
+                // Ensure elements don't overlap
+                preventOverlapping();
+                
+                // Adjust for very small screens
+                if (width <= 350) {
+                    adjustForVerySmallScreens();
+                }
+                
+                // Adjust for landscape orientation
+                if (width > height) {
+                    adjustForLandscape();
+                }
+                
+                // Adjust for touch devices
+                if (isTouchDevice()) {
+                    adjustForTouchDevices();
+                }
+            }
+            
+            // Prevent elements from overlapping
+            function preventOverlapping() {
+                // Add z-index management to ensure proper layering
+                const elements = document.querySelectorAll('.special-message, .hologram-avatar, .teacher-avatar, .cyber-console, .orbiting-name-container, .pakistan-flag, .landmark-showcase, .historical-timeline, .thank-you-hologram, .pakistan-title');
+                let zIndex = 1000;
+                
+                elements.forEach(element => {
+                    if (element.style.zIndex === '') {
+                        element.style.zIndex = zIndex;
+                        zIndex += 10;
+                    }
+                });
+                
+                // Ensure message box is always on top
+                const messageBox = document.querySelector('.special-message');
+                if (messageBox) {
+                    messageBox.style.zIndex = '2000';
+                }
+                
+                // Ensure title is visible
+                const title = document.querySelector('.pakistan-title');
+                if (title) {
+                    title.style.zIndex = '1500';
+                }
+            }
+            
+            // Adjustments for very small screens
+            function adjustForVerySmallScreens() {
+                // Hide non-critical elements
+                const nonCriticalElements = document.querySelectorAll('.system-monitor, .computer-components, .neural-network-3d');
+                nonCriticalElements.forEach(element => {
+                    element.style.display = 'none';
+                });
+                
+                // Adjust font sizes
+                const contents = document.querySelectorAll('.message-content');
+                contents.forEach(content => {
+                    content.style.fontSize = Math.max(12, window.innerWidth * 0.025) + 'px';
+                });
+            }
+            
+            // Adjustments for landscape orientation
+            function adjustForLandscape() {
+                // Adjust positioning for better landscape viewing
+                const messages = document.querySelectorAll('.special-message');
+                messages.forEach(message => {
+                    message.style.bottom = '5%';
+                });
+            }
+            
+            // Adjustments for touch devices
+            function adjustForTouchDevices() {
+                // Add visual feedback for touch interactions
+                const interactiveElements = document.querySelectorAll('button, .teacher-card, .view-card-btn');
+                interactiveElements.forEach(element => {
+                    element.addEventListener('touchstart', function() {
+                        this.style.transform = 'scale(0.95)';
+                        this.style.opacity = '0.8';
+                    });
+                    
+                    element.addEventListener('touchend', function() {
+                        this.style.transform = '';
+                        this.style.opacity = '';
+                    });
+                });
+                
+                // Ensure adequate touch targets
+                const smallElements = document.querySelectorAll('.view-card-btn');
+                smallElements.forEach(element => {
+                    if (element.offsetWidth < 44 || element.offsetHeight < 44) {
+                        element.style.minWidth = '44px';
+                        element.style.minHeight = '44px';
+                    }
+                });
+            }
+            
+            // Check if device is touch-enabled
+            function isTouchDevice() {
+                return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            }
+            
+            // Utility function to debounce resize events
+            function debounce(func, wait) {
+                let timeout;
+                return function executedFunction(...args) {
+                    console.log('Responsive system: Debounce triggered');
+                    const later = () => {
+                        console.log('Responsive system: Debounced function executed');
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            }
+            
+            // Initialize when DOM is loaded
+            console.log('Responsive system: Document ready state is', document.readyState);
+            if (document.readyState === 'loading') {
+                console.log('Responsive system: Adding DOMContentLoaded listener');
+                document.addEventListener('DOMContentLoaded', function() {
+                    console.log('Responsive system: DOMContentLoaded event fired');
+                    initResponsiveAdjustments();
+                });
+            } else {
+                console.log('Responsive system: Initializing immediately');
+                initResponsiveAdjustments();
+            }
+            
+            // Export for global use
+            window.ResponsiveAdjuster = {
+                adjust: adjustForScreenSize
+            };
+        })();
+    </script>
+</head>
+<body>
+    <div class="custom-cursor"></div>
+    
+    <div class="main-container">
+        <!-- Quantum Grid -->
+        <div class="quantum-grid"></div>
+        
+        <canvas id="three-canvas"></canvas>
+        
+        <div class="pakistan-title">🏛️ PAKISTAN STUDIES APPRECIATION 🏛️</div>
+        
+        <div class="teacher-avatar">
+            <img src="Pakistan Studies Teacher.png" alt="Pakistan Studies Teacher">
+        </div>
+        
+        <div class="special-message">
+            <div class="message-title">🏛️ Pakistan Studies Teacher</div>
+            <div class="message-content">
+                Sir, aap ki class hamesha informative aur inspiring hoti hai. Aap ne Pakistan Studies ko hamare liye interesting aur meaningful banaya hai.
+            </div>
+        </div>
+        
+        <div class="pakistan-flag">
+            <div class="crescent-star">☪</div>
+        </div>
+        
+        <div class="landmark-showcase">
+            <div class="landmark">
+                <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); color: white; font-size: 1.5rem;">🕌</div>
+            </div>
+            <div class="landmark">
+                <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); color: white; font-size: 1.5rem;">🏛️</div>
+            </div>
+            <div class="landmark">
+                <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); color: white; font-size: 1.5rem;">🏰</div>
+            </div>
+        </div>
+        
+        <div class="historical-timeline">
+            <div class="timeline-event" style="left: 0px;">1947</div>
+            <div class="timeline-event" style="left: 120px;">1965</div>
+            <div class="timeline-event" style="left: 240px;">1971</div>
+            <div class="timeline-event" style="left: 360px;">1998</div>
+        </div>
+        
+        <div class="thank-you-hologram">
+            🇵🇰<br>THANK YOU!
+        </div>
+        
+
+    </div>
+
+    <script>
+        // Log when second script block starts
+        console.log('Second script block started');
+        let scene, camera, renderer, stars = [];
+        
+        // Enhanced Cursor with Trails
+        const cursor = document.querySelector('.custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Second script block: DOMContentLoaded event fired');
+            initThreeJS();
+            initPakistanElements();
+            createParticles();
+        });
+        
+        function initThreeJS() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('three-canvas'), alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            
+            // Create starfield
+            const starGeometry = new THREE.BufferGeometry();
+            const starMaterial = new THREE.PointsMaterial({ color: 0x00ff88, size: 2 });
+            
+            const starVertices = [];
+            for (let i = 0; i < 1000; i++) {
+                starVertices.push(
+                    THREE.MathUtils.randFloatSpread(2000),
+                    THREE.MathUtils.randFloatSpread(2000),
+                    THREE.MathUtils.randFloatSpread(2000)
+                );
+            }
+            
+            starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
+            const starField = new THREE.Points(starGeometry, starMaterial);
+            scene.add(starField);
+            
+            camera.position.z = 5;
+            
+            function animate() {
+                requestAnimationFrame(animate);
+                starField.rotation.x += 0.001;
+                starField.rotation.y += 0.001;
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+        
+        function initPakistanElements() {
+            createFlagAnimation();
+            createLandmarkEffects();
+        }
+        
+        function createFlagAnimation() {
+            const flag = document.querySelector('.pakistan-flag');
+            if (flag) {
+                gsap.to(flag, {
+                    rotationY: 15,
+                    duration: 2,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "power2.inOut"
+                });
+            } else {
+                console.warn('Pakistan flag element not found');
+            }
+        }
+        
+        function createLandmarkEffects() {
+            const landmarks = document.querySelectorAll('.landmark');
+            landmarks.forEach((landmark, index) => {
+                landmark.style.animationDelay = index * 0.5 + 's';
+            });
+            
+            const timelineEvents = document.querySelectorAll('.timeline-event');
+            timelineEvents.forEach((event, index) => {
+                event.style.animationDelay = index * 0.3 + 's';
+            });
+        }
+        
+        function createParticles() {
+            const container = document.querySelector('.main-container');
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.cssText = `
+                    width: ${Math.random() * 4 + 2}px;
+                    height: ${Math.random() * 4 + 2}px;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    animation-delay: ${Math.random() * 6}s;
+                `;
+                container.appendChild(particle);
+            }
+        }
+        
+        // Window resize handler
+        window.addEventListener('resize', () => {
+            console.log('Second script block: Window resize event fired');
+            if (camera && renderer) {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+        });
+    </script>
+</body>
+</html>
